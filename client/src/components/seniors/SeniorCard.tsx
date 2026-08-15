@@ -1,0 +1,122 @@
+import React from 'react';
+import { Star, ShieldCheck, MessageSquare, Calendar, Building2, UserCheck } from 'lucide-react';
+import { Badge } from '../ui/Badge';
+import { Button } from '../ui/Button';
+
+export interface SeniorItem {
+  user_id: string;
+  full_name: string;
+  avatar_url: string;
+  college_name: string;
+  branch: string;
+  graduation_year: number;
+  expertise: string[];
+  availability_status: 'AVAILABLE' | 'LIMITED' | 'NOT_ACCEPTING';
+  total_helped: number;
+  rating: number;
+  bio: string;
+}
+
+export interface SeniorCardProps extends SeniorItem {
+  onAskQuestion: (seniorId: string) => void;
+  onRequestInteraction: (seniorId: string) => void;
+}
+
+export const SeniorCard: React.FC<SeniorCardProps> = ({
+  user_id,
+  full_name,
+  avatar_url,
+  college_name,
+  branch,
+  graduation_year,
+  expertise,
+  availability_status,
+  total_helped,
+  rating,
+  bio,
+  onAskQuestion,
+  onRequestInteraction
+}) => {
+  const getStatusBadge = (status: string) => {
+    switch (status) {
+      case 'AVAILABLE':
+        return <Badge variant="emerald">Available to Help</Badge>;
+      case 'LIMITED':
+        return <Badge variant="amber">Limited Availability</Badge>;
+      default:
+        return <Badge variant="slate">Not Accepting Requests</Badge>;
+    }
+  };
+
+  return (
+    <div className="glass-card rounded-2xl p-5 border border-slate-800 hover:border-brand-500/40 flex flex-col justify-between">
+      <div>
+        {/* Header Profile Info */}
+        <div className="flex items-start gap-4">
+          <img
+            src={avatar_url}
+            alt={full_name}
+            className="w-14 h-14 rounded-2xl object-cover ring-2 ring-brand-500/40 shrink-0"
+          />
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-1.5">
+              <h4 className="text-base font-bold text-slate-100 truncate">{full_name}</h4>
+              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+            </div>
+            <p className="text-xs text-slate-400 font-medium">{branch} · Class of {graduation_year}</p>
+            <div className="flex items-center gap-2 mt-1">
+              <div className="flex items-center gap-1 text-xs font-bold text-amber-400">
+                <Star className="w-3.5 h-3.5 fill-amber-400" />
+                <span>{rating.toFixed(1)}</span>
+              </div>
+              <span className="text-slate-600">·</span>
+              <span className="text-xs text-slate-400">{total_helped} Juniors Helped</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bio */}
+        <p className="text-xs text-slate-300 mt-3 line-clamp-2 leading-relaxed">
+          {bio}
+        </p>
+
+        {/* Status Badge */}
+        <div className="mt-3">
+          {getStatusBadge(availability_status)}
+        </div>
+
+        {/* Expertise Tags */}
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {expertise.map((item, idx) => (
+            <span key={idx} className="text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700/80">
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Action Buttons */}
+      <div className="mt-5 pt-4 border-t border-slate-800 flex items-center gap-2">
+        <Button
+          variant="secondary"
+          size="sm"
+          className="flex-1"
+          onClick={() => onAskQuestion(user_id)}
+          leftIcon={<MessageSquare className="w-3.5 h-3.5 text-brand-400" />}
+        >
+          Ask Question
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          className="flex-1"
+          disabled={availability_status === 'NOT_ACCEPTING'}
+          onClick={() => onRequestInteraction(user_id)}
+          leftIcon={<Calendar className="w-3.5 h-3.5 text-cyan-400" />}
+        >
+          1-on-1 Guidance
+        </Button>
+      </div>
+    </div>
+  );
+};
