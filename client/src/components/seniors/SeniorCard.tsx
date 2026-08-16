@@ -53,11 +53,9 @@ export const SeniorCard: React.FC<SeniorCardProps> = ({
       <div>
         {/* Header Profile Info */}
         <div className="flex items-start gap-4">
-          <img
-            src={avatar_url}
-            alt={full_name}
-            className="w-14 h-14 rounded-2xl object-cover ring-2 ring-brand-500/40 shrink-0"
-          />
+          <div className="w-12 h-12 rounded-2xl bg-amber-400 text-black font-extrabold text-lg flex items-center justify-center border-2 border-black shrink-0">
+            {full_name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+          </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
               <h4 className="text-base font-bold text-slate-100 truncate">{full_name}</h4>

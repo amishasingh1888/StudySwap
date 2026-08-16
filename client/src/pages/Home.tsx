@@ -102,49 +102,67 @@ export const Home: React.FC = () => {
           </form>
         </div>
 
-        {/* RIGHT SIDE — SOFT PINK BACKGROUND WITH REAL STUDENT PHOTOGRAPHY */}
+        {/* RIGHT SIDE — SOFT PINK BACKGROUND WITH EDITORIAL FEATURE CARDS (NO PHOTOS) */}
         <div className="lg:col-span-5 bg-hero-pink p-8 sm:p-12 flex items-center justify-center relative overflow-hidden min-h-[420px]">
           
-          {/* Subtle Floating Editorial Interface Elements */}
-          <div className="relative w-full max-w-md mx-auto">
+          {/* Editorial Interface Showcase Cards */}
+          <div className="relative w-full max-w-md mx-auto space-y-4">
             
-            {/* Student Portrait Image */}
-            <div className="relative rounded-3xl overflow-hidden border-3 border-black shadow-neo-lg bg-white">
-              <img
-                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=85"
-                alt="College Student Member"
-                className="w-full h-[420px] object-cover object-top"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 text-white">
-                <p className="text-xs uppercase font-extrabold tracking-wider text-yellow-300">Verified Campus Senior</p>
-                <h4 className="text-lg font-black font-sans">Aarav Sharma · 4th Yr CSE</h4>
-                <p className="text-xs text-neutral-200">IIT Bombay · Cleared Google STEP</p>
+            {/* Card 1: Verified Senior Mentorship Banner */}
+            <div className="bg-white rounded-3xl p-6 border-3 border-black shadow-neo-lg space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-black text-white text-xs font-black uppercase tracking-wider rounded-md">
+                  <ShieldCheck className="w-4 h-4 text-yellow-400" />
+                  <span>College Isolation System</span>
+                </div>
+                <Badge variant="yellow">100% Verified</Badge>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-extrabold text-black font-sans uppercase tracking-tight">
+                  Senior Mentorship
+                </h3>
+                <p className="text-xs font-semibold text-neutral-700 mt-1 leading-relaxed">
+                  Questions are routed exclusively to verified seniors in your specific department and college.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 pt-2 border-t-2 border-black/10">
+                <div className="bg-hero-yellow p-3 rounded-2xl border-2 border-black">
+                  <p className="text-[10px] font-black uppercase text-black">Active Seniors</p>
+                  <p className="text-lg font-black text-black">450+ Verified</p>
+                </div>
+                <div className="bg-cyan-200 p-3 rounded-2xl border-2 border-black">
+                  <p className="text-[10px] font-black uppercase text-black">Avg Response</p>
+                  <p className="text-lg font-black text-black text-nowrap">&lt; 2 Hours</p>
+                </div>
               </div>
             </div>
 
             {/* Floating Comment Badge 1 */}
-            <div className="absolute -top-4 -left-4 bg-white text-black p-3.5 rounded-2xl border-2 border-black shadow-neo animate-bounce-slow max-w-[210px] hidden sm:block">
-              <div className="flex items-center gap-1.5 text-xs font-black text-black">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span>CS201 Notes Verified</span>
+            <div className="bg-white text-black p-4 rounded-2xl border-3 border-black shadow-neo flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-black text-yellow-300 font-black flex items-center justify-center shrink-0 border border-black">
+                CS
               </div>
-              <p className="text-[11px] font-medium text-neutral-700 mt-0.5">"Tree Traversals & DP Solutions"</p>
+              <div>
+                <div className="flex items-center gap-1.5 text-xs font-black text-black">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <span>CS201 Notes Verified</span>
+                </div>
+                <p className="text-xs font-medium text-neutral-700 mt-0.5">"Tree Traversals & DP Solutions"</p>
+              </div>
             </div>
 
             {/* Floating XP Badge 2 */}
-            <div className="absolute -bottom-4 -right-4 bg-hero-yellow text-black px-4 py-2 rounded-2xl border-2 border-black shadow-neo flex items-center gap-2">
-              <Award className="w-5 h-5 text-black" />
-              <div>
-                <p className="text-[10px] font-black uppercase">Points Earned</p>
-                <p className="text-xs font-black">+50 XP Approved</p>
+            <div className="bg-hero-yellow text-black px-4 py-3 rounded-2xl border-3 border-black shadow-neo flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Award className="w-6 h-6 text-black" />
+                <div>
+                  <p className="text-[10px] font-black uppercase">Points Earned</p>
+                  <p className="text-xs font-black">+50 XP Approved</p>
+                </div>
               </div>
-            </div>
-
-            {/* Floating Pointer Cursor */}
-            <div className="absolute top-1/2 right-2 bg-black text-white p-2 rounded-xl border border-white shadow-lg hidden sm:flex items-center gap-1 text-[11px] font-bold">
-              <MousePointer className="w-4 h-4 text-yellow-300" />
-              <span>Ask Aarav</span>
+              <Badge variant="black">Top Contributor</Badge>
             </div>
 
           </div>
@@ -345,37 +363,42 @@ export const Home: React.FC = () => {
           {[
             {
               name: 'Ananya Verma',
+              initials: 'AV',
               branch: 'Electronics Eng (ECE)',
               year: 'Final Year',
               college: 'IIT Bombay',
               expertise: ['Digital Logic', 'VLSI Design', 'Core Placement Prep'],
-              image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80',
+              bgColor: 'bg-yellow-400 text-black',
               rating: 4.9
             },
             {
               name: 'Rohan Gupta',
+              initials: 'RG',
               branch: 'Computer Science (CSE)',
               year: '4th Year',
               college: 'IIT Delhi',
               expertise: ['AI/ML', 'Machine Learning', 'Systems Programming'],
-              image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+              bgColor: 'bg-pink-400 text-black',
               rating: 4.95
             },
             {
               name: 'Priya Sundaram',
+              initials: 'PS',
               branch: 'Electrical Eng (EE)',
               year: '3rd Year',
               college: 'NIT Trichy',
               expertise: ['Control Systems', 'Circuit Theory', 'GATE Preparation'],
-              image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+              bgColor: 'bg-cyan-400 text-black',
               rating: 4.85
             }
           ].map((senior, idx) => (
             <div key={idx} className="bg-neutral-900 border-2 border-neutral-700 p-6 rounded-2xl flex flex-col justify-between">
               <div>
-                <div className="relative h-44 rounded-xl overflow-hidden mb-4 border border-neutral-700">
-                  <img src={senior.image} alt={senior.name} className="w-full h-full object-cover" />
-                  <div className="absolute top-2 right-2 bg-yellow-400 text-black px-2 py-0.5 rounded text-xs font-black">
+                <div className="flex items-center justify-between mb-4">
+                  <div className={`w-14 h-14 rounded-2xl ${senior.bgColor} font-black text-xl flex items-center justify-center border-2 border-white shadow-neo-sm`}>
+                    {senior.initials}
+                  </div>
+                  <div className="bg-yellow-400 text-black px-2.5 py-1 rounded-lg text-xs font-black">
                     ★ {senior.rating}
                   </div>
                 </div>
