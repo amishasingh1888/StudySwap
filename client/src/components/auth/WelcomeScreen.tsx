@@ -78,25 +78,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onSelectOption }) 
             </div>
           </div>
 
-          {/* Real Senior Proof Quote */}
-          <div className="bg-black text-white p-5 rounded-2xl border-2 border-black shadow-neo flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-yellow-400 border-2 border-white shrink-0 overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
-                alt="Aarav Sharma"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-extrabold text-yellow-300">Aarav Sharma</span>
-                <span className="text-[10px] bg-neutral-800 text-neutral-300 px-1.5 py-0.5 rounded border border-neutral-700">IIT Bombay · CSE</span>
-              </div>
-              <p className="text-xs text-neutral-200 mt-1 font-medium italic leading-snug">
-                "StudySwap helped me share my DSA notes and answer placement questions for 500+ juniors across colleges!"
-              </p>
-            </div>
-          </div>
+
 
         </div>
 
@@ -186,11 +168,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onSelectOption }) 
             </div>
           </div>
 
-          {/* Footer Metrics */}
-          <div className="pt-4 border-t-2 border-black/20 flex items-center justify-between text-xs font-extrabold text-black">
-            <span>🔒 SSL Encrypted</span>
-            <span>⚡ 100% Free Access</span>
-          </div>
+
 
         </div>
 
