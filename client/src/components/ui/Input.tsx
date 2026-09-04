@@ -21,28 +21,28 @@ export const Input: React.FC<InputProps> = ({
   return (
     <div className="w-full">
       {label && (
-        <label htmlFor={inputId} className="block text-xs font-extrabold uppercase tracking-wider text-black mb-1.5 font-sans">
+        <label htmlFor={inputId} className="block text-xs font-black uppercase tracking-wider text-[var(--text-main)] mb-1.5 font-sans">
           {label}
         </label>
       )}
       <div className="relative flex items-center">
         {leftIcon && (
-          <div className="absolute left-3.5 text-black pointer-events-none">
+          <div className="absolute left-3.5 text-[var(--text-main)] pointer-events-none">
             {leftIcon}
           </div>
         )}
         <input
           id={inputId}
-          className={`w-full bg-white text-black placeholder-neutral-400 rounded-xl px-4 py-3 text-sm font-medium border-2 border-black focus:outline-none focus:ring-2 focus:ring-yellow-400 shadow-neo-sm transition-all ${leftIcon ? 'pl-10' : ''} ${rightIcon ? 'pr-10' : ''} ${error ? 'border-rose-500 focus:ring-rose-500' : ''} ${className}`}
+          className={`w-full bg-[var(--input-bg)] text-[var(--input-text)] placeholder:text-[var(--text-muted)] rounded-xl px-4 py-3 text-sm font-semibold border-2 border-[var(--border-main)] focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-neo-sm transition-all ${leftIcon ? 'pl-10' : ''} ${rightIcon ? 'pr-10' : ''} ${error ? 'border-rose-500 focus:ring-rose-500' : ''} ${className}`}
           {...props}
         />
         {rightIcon && (
-          <div className="absolute right-3.5 text-black">
+          <div className="absolute right-3.5 text-[var(--text-main)]">
             {rightIcon}
           </div>
         )}
       </div>
-      {error && <p className="text-xs text-rose-600 font-bold mt-1">{error}</p>}
+      {error && <p className="text-xs text-rose-500 font-extrabold mt-1">{error}</p>}
     </div>
   );
 };

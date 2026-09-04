@@ -53,7 +53,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
   };
 
   return (
-    <div className="editorial-card rounded-2xl p-6 border-2 border-black flex flex-col justify-between group">
+    <div className="editorial-card rounded-2xl p-6 border-2 border-[var(--border-main)] bg-[var(--bg-card)] flex flex-col justify-between group transition-all">
       <div>
         {/* Header Badges */}
         <div className="flex items-center justify-between gap-2 mb-3">
@@ -65,8 +65,8 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
               <Badge variant="black">Cross-College</Badge>
             )}
           </div>
-          <div className="flex items-center gap-1 text-xs font-black text-black bg-yellow-300 px-2 py-0.5 rounded border border-black">
-            <Star className="w-3.5 h-3.5 fill-black" />
+          <div className="flex items-center gap-1 text-xs font-black text-black bg-yellow-300 px-2 py-0.5 rounded border border-black shadow-neo-sm">
+            <Star className="w-3.5 h-3.5 fill-black text-black" />
             <span>{avg_rating.toFixed(1)}</span>
           </div>
         </div>
@@ -74,38 +74,38 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({
         {/* Title */}
         <h4 
           onClick={() => onPreview(id)}
-          className="text-lg font-extrabold text-black group-hover:text-amber-600 transition-colors line-clamp-2 cursor-pointer font-sans"
+          className="text-lg font-extrabold text-[var(--text-main)] group-hover:text-amber-400 transition-colors line-clamp-2 cursor-pointer font-sans"
         >
           {title}
         </h4>
 
         {/* Description */}
         {description && (
-          <p className="text-xs font-semibold text-neutral-600 mt-2 line-clamp-2 leading-relaxed">
+          <p className="text-xs font-semibold text-[var(--text-sub)] mt-2 line-clamp-2 leading-relaxed">
             {description}
           </p>
         )}
 
         {/* Metadata */}
-        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-bold text-black border-t-2 border-neutral-100 pt-3">
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-bold text-[var(--text-main)] border-t-2 border-[var(--border-main)]/20 pt-3">
           <div className="flex items-center gap-1.5 font-extrabold">
-            <Building2 className="w-4 h-4 text-black" />
+            <Building2 className="w-4 h-4 text-[var(--text-main)]" />
             <span>{college_name}</span>
           </div>
-          <span className="text-neutral-400">·</span>
+          <span className="text-[var(--text-muted)]">·</span>
           <span>{branch} Sem {semester}</span>
         </div>
       </div>
 
       {/* Footer & CTAs */}
-      <div className="mt-6 flex items-center justify-between pt-3 border-t-2 border-black">
-        <div className="flex items-center gap-3 text-xs font-bold text-neutral-700">
+      <div className="mt-6 flex items-center justify-between pt-3 border-t-2 border-[var(--border-main)]">
+        <div className="flex items-center gap-3 text-xs font-bold text-[var(--text-muted)]">
           <span className="flex items-center gap-1">
-            <Download className="w-3.5 h-3.5 text-black" />
+            <Download className="w-3.5 h-3.5 text-[var(--text-main)]" />
             {download_count}
           </span>
           <span className="flex items-center gap-1">
-            <Eye className="w-3.5 h-3.5 text-black" />
+            <Eye className="w-3.5 h-3.5 text-[var(--text-main)]" />
             {view_count}
           </span>
           <span>{pages_count}p</span>

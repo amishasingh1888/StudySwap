@@ -49,32 +49,32 @@ export const SeniorCard: React.FC<SeniorCardProps> = ({
   };
 
   return (
-    <div className="glass-card rounded-2xl p-5 border border-slate-800 hover:border-brand-500/40 flex flex-col justify-between">
+    <div className="editorial-card rounded-2xl p-5 border-2 border-[var(--border-main)] bg-[var(--bg-card)] flex flex-col justify-between transition-all">
       <div>
         {/* Header Profile Info */}
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-amber-400 text-black font-extrabold text-lg flex items-center justify-center border-2 border-black shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-hero-yellow text-black font-extrabold text-lg flex items-center justify-center border-2 border-[var(--border-main)] shrink-0 shadow-neo-sm">
             {full_name.split(' ').map(n => n[0]).join('').slice(0, 2)}
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
-              <h4 className="text-base font-bold text-slate-100 truncate">{full_name}</h4>
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+              <h4 className="text-base font-extrabold text-[var(--text-main)] truncate font-sans">{full_name}</h4>
+              <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
             </div>
-            <p className="text-xs text-slate-400 font-medium">{branch} · Class of {graduation_year}</p>
+            <p className="text-xs text-[var(--text-sub)] font-semibold">{branch} · Class of {graduation_year}</p>
             <div className="flex items-center gap-2 mt-1">
-              <div className="flex items-center gap-1 text-xs font-bold text-amber-400">
-                <Star className="w-3.5 h-3.5 fill-amber-400" />
+              <div className="flex items-center gap-1 text-xs font-black text-amber-500">
+                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                 <span>{rating.toFixed(1)}</span>
               </div>
-              <span className="text-slate-600">·</span>
-              <span className="text-xs text-slate-400">{total_helped} Juniors Helped</span>
+              <span className="text-[var(--text-muted)]">·</span>
+              <span className="text-xs font-bold text-[var(--text-muted)]">{total_helped} Juniors Helped</span>
             </div>
           </div>
         </div>
 
         {/* Bio */}
-        <p className="text-xs text-slate-300 mt-3 line-clamp-2 leading-relaxed">
+        <p className="text-xs font-medium text-[var(--text-sub)] mt-3 line-clamp-2 leading-relaxed">
           {bio}
         </p>
 
@@ -86,7 +86,7 @@ export const SeniorCard: React.FC<SeniorCardProps> = ({
         {/* Expertise Tags */}
         <div className="mt-3 flex flex-wrap gap-1.5">
           {expertise.map((item, idx) => (
-            <span key={idx} className="text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700/80">
+            <span key={idx} className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[var(--bg-card-secondary)] text-[var(--text-main)] border border-[var(--border-main)]/20">
               {item}
             </span>
           ))}
@@ -94,25 +94,25 @@ export const SeniorCard: React.FC<SeniorCardProps> = ({
       </div>
 
       {/* Action Buttons */}
-      <div className="mt-5 pt-4 border-t border-slate-800 flex items-center gap-2">
+      <div className="mt-5 pt-4 border-t-2 border-[var(--border-main)]/20 flex items-center gap-2">
         <Button
-          variant="secondary"
+          variant="yellow"
           size="sm"
-          className="flex-1"
+          className="flex-1 text-xs"
           onClick={() => onAskQuestion(user_id)}
-          leftIcon={<MessageSquare className="w-3.5 h-3.5 text-brand-400" />}
+          leftIcon={<MessageSquare className="w-3.5 h-3.5" />}
         >
           Ask Question
         </Button>
         <Button
           variant="outline"
           size="sm"
-          className="flex-1"
+          className="flex-1 text-xs"
           disabled={availability_status === 'NOT_ACCEPTING'}
           onClick={() => onRequestInteraction(user_id)}
-          leftIcon={<Calendar className="w-3.5 h-3.5 text-cyan-400" />}
+          leftIcon={<Calendar className="w-3.5 h-3.5" />}
         >
-          1-on-1 Guidance
+          1-on-1 Help
         </Button>
       </div>
     </div>

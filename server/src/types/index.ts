@@ -1,4 +1,5 @@
 export type UserRole = 'student' | 'senior' | 'prospective' | 'admin';
+export type VerificationStatus = 'pending' | 'approved' | 'rejected';
 export type ResourceType = 'notes' | 'pyq' | 'ppt' | 'lab_manual' | 'assignment' | 'cheat_sheet' | 'question_bank';
 export type VisibilityType = 'PUBLIC' | 'COLLEGE_ONLY' | 'PRIVATE';
 export type SeniorAvailability = 'AVAILABLE' | 'LIMITED' | 'NOT_ACCEPTING';
@@ -6,11 +7,13 @@ export type SeniorAvailability = 'AVAILABLE' | 'LIMITED' | 'NOT_ACCEPTING';
 export interface College {
   id: string;
   name: string;
-  short_name: string;
-  code: string;
-  location: string;
-  state: string;
-  type: string;
+  short_name?: string;
+  code?: string;
+  domain?: string;
+  location?: string;
+  state?: string;
+  type?: string;
+  status?: 'pending' | 'approved' | 'rejected';
   website?: string;
   logo_url?: string;
 }
@@ -23,6 +26,9 @@ export interface Profile {
   role: UserRole;
   college_id?: string;
   is_college_verified: boolean;
+  verification_status: VerificationStatus;
+  id_card_url?: string;
+  rejection_reason?: string;
   verified_domain?: string;
   course_id?: string;
   branch_id?: string;
@@ -33,6 +39,21 @@ export interface Profile {
   expertise?: string[];
   contribution_points: number;
   level: string;
+}
+
+export interface UserVerificationRecord {
+  id: string;
+  full_name: string;
+  email: string;
+  role: UserRole;
+  college_id?: string;
+  college_name?: string;
+  college_short?: string;
+  id_card_url?: string;
+  id_card_preview_url?: string;
+  verification_status: VerificationStatus;
+  rejection_reason?: string;
+  created_at: string;
 }
 
 export interface AcademicResource {

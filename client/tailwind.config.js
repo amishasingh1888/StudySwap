@@ -4,17 +4,18 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: ['class', '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {
-        background: '#FAF9F6',
-        ink: '#0F0F0F',
-        'hero-yellow': '#FACC15',
-        'hero-pink': '#F472B6',
+        background: 'var(--bg-app)',
+        ink: 'var(--text-main)',
+        'hero-yellow': 'var(--accent-yellow)',
+        'hero-pink': 'var(--accent-pink)',
         'soft-pink': '#FBCFE8',
-        'accent-cyan': '#06B6D4',
-        'accent-blue': '#2563EB',
-        'card-bg': '#FFFFFF'
+        'accent-cyan': 'var(--accent-cyan)',
+        'accent-emerald': 'var(--accent-emerald)',
+        'card-bg': 'var(--bg-card)'
       },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'DM Sans', 'sans-serif'],

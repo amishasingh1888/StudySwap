@@ -51,15 +51,15 @@ export const Modal: React.FC<ModalProps> = ({
       />
 
       {/* Modal Dialog */}
-      <div className={`relative w-full ${maxWidthStyles[maxWidth]} bg-white text-black rounded-3xl p-6 sm:p-8 border-3 border-black shadow-neo-lg z-10 animate-scale-up my-8`}>
-        <div className="flex items-start justify-between pb-4 border-b-2 border-black mb-5">
+      <div className={`relative w-full ${maxWidthStyles[maxWidth]} bg-[var(--bg-card)] text-[var(--text-main)] rounded-3xl p-6 sm:p-8 border-3 border-[var(--border-main)] shadow-neo-lg z-10 animate-scale-up my-8 transition-colors`}>
+        <div className="flex items-start justify-between pb-4 border-b-2 border-[var(--border-main)] mb-5">
           <div>
-            <h3 className="text-2xl font-extrabold text-black font-sans tracking-tight">{title}</h3>
-            {subtitle && <p className="text-xs text-neutral-600 font-medium mt-1">{subtitle}</p>}
+            <h3 className="text-2xl font-extrabold text-[var(--text-main)] font-sans tracking-tight">{title}</h3>
+            {subtitle && <p className="text-xs text-[var(--text-sub)] font-semibold mt-1">{subtitle}</p>}
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-black hover:bg-neutral-100 rounded-xl border-2 border-black transition-colors"
+            className="p-2 text-[var(--text-main)] hover:bg-[var(--bg-card-secondary)] rounded-xl border-2 border-[var(--border-main)] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>

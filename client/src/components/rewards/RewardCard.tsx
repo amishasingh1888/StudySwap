@@ -29,37 +29,37 @@ export const RewardCard: React.FC<RewardCardProps> = ({
   const canAfford = userPoints >= points_required;
 
   return (
-    <div className="editorial-card rounded-2xl p-6 border-2 border-black flex flex-col justify-between group">
+    <div className="editorial-card rounded-2xl p-6 border-2 border-[var(--border-main)] bg-[var(--bg-card)] flex flex-col justify-between group transition-all">
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">
           <Badge variant="yellow" icon={<Award className="w-3.5 h-3.5" />}>
             {points_required} XP Points
           </Badge>
-          <span className="text-xs font-black text-black bg-emerald-300 px-2.5 py-0.5 rounded border border-black font-sans">
+          <span className="text-xs font-black text-black bg-emerald-400 px-2.5 py-0.5 rounded border border-black font-sans shadow-neo-sm">
             ₹{value_inr} Value
           </span>
         </div>
 
-        <h4 className="text-lg font-extrabold text-black">{title}</h4>
-        <p className="text-xs font-bold text-neutral-500 mt-1">{partner_name}</p>
-        <p className="text-xs font-semibold text-neutral-700 mt-2 leading-relaxed">{description}</p>
+        <h4 className="text-lg font-extrabold text-[var(--text-main)] font-sans">{title}</h4>
+        <p className="text-xs font-bold text-[var(--text-muted)] mt-1">{partner_name}</p>
+        <p className="text-xs font-semibold text-[var(--text-sub)] mt-2 leading-relaxed">{description}</p>
       </div>
 
-      <div className="mt-6 pt-4 border-t-2 border-black flex items-center justify-between">
-        <div className="text-xs font-bold text-neutral-700">
+      <div className="mt-6 pt-4 border-t-2 border-[var(--border-main)] flex items-center justify-between">
+        <div className="text-xs font-bold text-[var(--text-sub)]">
           {canAfford ? (
-            <span className="text-emerald-700 font-extrabold flex items-center gap-1">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Ready to Redeem
+            <span className="text-emerald-500 font-extrabold flex items-center gap-1">
+              <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Ready to Redeem
             </span>
           ) : (
-            <span className="text-neutral-500 font-semibold">
+            <span className="text-[var(--text-muted)] font-semibold">
               Need {points_required - userPoints} more XP
             </span>
           )}
         </div>
 
         <Button
-          variant={canAfford ? 'yellow' : 'secondary'}
+          variant={canAfford ? 'yellow' : 'outline'}
           size="sm"
           disabled={!canAfford}
           onClick={() => onRedeem(id)}
